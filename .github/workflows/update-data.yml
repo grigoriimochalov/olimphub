@@ -22,7 +22,10 @@ jobs:
       - name: Установка зависимостей
         run: pip install -r parser/requirements.txt
 
-      - name: Запуск парсера
+      - name: Запуск парсера перечня РСОШ
+        run: python parser/rsosh.py
+
+      - name: Запуск парсера сайтов олимпиад
         run: python parser/parse.py
 
       - name: Коммит изменений

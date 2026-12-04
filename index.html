@@ -3,22 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ОлимпХаб — перечневые олимпиады школьников</title>
-  <meta name="description" content="Каталог перечневых олимпиад школьников: уровни, предметы, сроки, этапы. Данные обновляются автоматически.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>ОлимпХаб — перечневые олимпиады школьников 2026/27</title>
+  <meta name="description" content="Все олимпиады из официального перечня РСОШ 2026/27: уровни по профилям, сроки, этапы. Данные обновляются автоматически.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="header">
     <div class="container header__inner">
       <div class="logo">
-        <span class="logo__mark">ОХ</span>
-        <div class="logo__text">
-          <strong>ОлимпХаб</strong>
-          <span>перечневые олимпиады</span>
-        </div>
+        <strong>ОлимпХаб</strong>
+        <span>перечень РСОШ 2026/27</span>
       </div>
       <p class="header__updated" id="data-updated" hidden></p>
     </div>
@@ -31,23 +25,17 @@
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input type="search" id="search" placeholder="Поиск по названию или организатору…" autocomplete="off">
+        <input type="search" id="search" placeholder="Название, организатор или профиль" autocomplete="off">
       </div>
       <div class="controls__filters">
-        <select id="filter-subject" aria-label="Предмет">
-          <option value="">Все предметы</option>
+        <select id="filter-profile" aria-label="Профиль">
+          <option value="">Все профили</option>
         </select>
         <select id="filter-level" aria-label="Уровень">
           <option value="">Любой уровень</option>
           <option value="1">I уровень</option>
           <option value="2">II уровень</option>
           <option value="3">III уровень</option>
-        </select>
-        <select id="filter-grade" aria-label="Класс">
-          <option value="">Любой класс</option>
-          <option value="9">9 класс</option>
-          <option value="10">10 класс</option>
-          <option value="11">11 класс</option>
         </select>
         <button type="button" id="reset" class="btn-reset" hidden>Сбросить</button>
       </div>
@@ -73,7 +61,9 @@
 
   <footer class="footer">
     <div class="container">
-      <p>Данные собираются автоматически с официальных сайтов олимпиад. Проверяйте условия на сайте организатора.</p>
+      <p>Источник: официальный перечень олимпиад школьников РСОШ на 2026/27 учебный год
+        (приказ Минобрнауки № 521 от 31.08.2026), <a href="https://rsr-olymp.ru/" target="_blank" rel="noopener">rsr-olymp.ru</a>.
+        Данные обновляются автоматически. Уточняйте условия на сайтах организаторов.</p>
     </div>
   </footer>
 
