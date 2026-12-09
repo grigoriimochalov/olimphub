@@ -12,6 +12,7 @@ css/style.css           — стили
 js/app.js               — логика: поиск, фильтры, модальное окно
 data/olympiads.json     — данные об олимпиадах (обновляются парсером)
 parser/rsosh.py         — парсер официального перечня РСОШ (rsr-olymp.ru)
+parser/schedules.py     — парсер дат этапов и регистрации
 parser/parse.py         — универсальный парсер сайтов олимпиад
 parser/sources.yaml     — список сайтов-источников и CSS-селекторы
 .github/workflows/      — GitHub Actions: ежедневное обновление данных
@@ -25,19 +26,23 @@ parser/sources.yaml     — список сайтов-источников и CS
    описание, этапы), сохраняются — записи сопоставляются по названию.
 2. Парсер `parser/parse.py` дообновляет поля с сайтов конкретных олимпиад
    по CSS-селекторам из `parser/sources.yaml`.
-3. GitHub Actions запускает оба парсера каждый день и коммитит изменения.
-4. GitHub Pages отдаёт сайт вместе со свежими данными.
+3. Парсер `parser/schedules.py` обновляет структурированные даты этапов
+   и регистрации. Для олимпиад без единого календаря сайт показывает,
+   что сроки зависят от профиля или региона.
+4. GitHub Actions запускает все парсеры каждый день и коммитит изменения.
+5. GitHub Pages отдаёт сайт вместе со свежими данными.
 
 ## Локальный запуск
 
 ```bash
 # Сайт (нужен любой статический сервер):
-python -m http.server 8000
+py -3 -m http.server 8000
 # затем открыть http://localhost:8000
 
-# Парсер:
-pip install -r parser/requirements.txt
-python parser/rsosh.py --dry-run
+# Парсеры:
+py -3 -m pip install -r parser/requirements.txt
+py -3 parser/rsosh.py --dry-run
+py -3 parser/schedules.py --dry-run
 ```
 
 ## Добавление нового источника

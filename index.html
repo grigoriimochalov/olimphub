@@ -2,17 +2,19 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="color-scheme" content="light">
   <title>ОлимпХаб — перечневые олимпиады школьников 2026/27</title>
-  <meta name="description" content="Все олимпиады из официального перечня РСОШ 2026/27: уровни по профилям, сроки, этапы. Данные обновляются автоматически.">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Все олимпиады из официального перечня РСОШ 2026/27: уровни льгот, сроки этапов и регистрации. Данные обновляются автоматически.">
+  <link rel="stylesheet" href="css/style.css?v=20261209">
 </head>
 <body>
   <header class="header">
     <div class="container header__inner">
       <div class="logo">
         <strong>ОлимпХаб</strong>
-        <span>перечень РСОШ 2026/27</span>
+        <span>Перечень РСОШ 2026/27</span>
       </div>
       <p class="header__updated" id="data-updated" hidden></p>
     </div>
@@ -21,21 +23,21 @@
   <main class="container">
     <section class="controls" aria-label="Поиск и фильтры">
       <div class="controls__search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input type="search" id="search" placeholder="Название, организатор или профиль" autocomplete="off">
+        <input type="search" id="search" placeholder="Название, организатор или профиль" autocomplete="off" enterkeyhint="search" aria-label="Поиск олимпиад">
       </div>
       <div class="controls__filters">
         <select id="filter-profile" aria-label="Профиль">
           <option value="">Все профили</option>
         </select>
-        <select id="filter-level" aria-label="Уровень">
-          <option value="">Любой уровень</option>
-          <option value="1">I уровень</option>
-          <option value="2">II уровень</option>
-          <option value="3">III уровень</option>
+        <select id="filter-level" aria-label="Уровень льготы">
+          <option value="">Любая льгота</option>
+          <option value="1">I уровень льготы</option>
+          <option value="2">II уровень льготы</option>
+          <option value="3">III уровень льготы</option>
         </select>
         <button type="button" id="reset" class="btn-reset" hidden>Сбросить</button>
       </div>
@@ -46,7 +48,7 @@
     <section class="grid" id="cards" aria-label="Список олимпиад"></section>
 
     <div class="empty" id="empty" hidden>
-      <p>По вашему запросу ничего не найдено.</p>
+      <p>По вашему запросу ничего не найдено</p>
       <button type="button" id="empty-reset" class="btn-reset">Сбросить фильтры</button>
     </div>
   </main>
@@ -54,19 +56,22 @@
   <div class="modal" id="modal" hidden>
     <div class="modal__backdrop" data-close></div>
     <article class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button type="button" class="modal__close" data-close aria-label="Закрыть">&times;</button>
+      <div class="modal__grabber" aria-hidden="true"></div>
+      <button type="button" class="modal__close" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
       <div class="modal__content" id="modal-content"></div>
     </article>
   </div>
 
   <footer class="footer">
     <div class="container">
-      <p>Источник: официальный перечень олимпиад школьников РСОШ на 2026/27 учебный год
-        (приказ Минобрнауки № 521 от 31.08.2026), <a href="https://rsr-olymp.ru/" target="_blank" rel="noopener">rsr-olymp.ru</a>.
-        Данные обновляются автоматически. Уточняйте условия на сайтах организаторов.</p>
+      <p>Перечень: <a href="https://rsr-olymp.ru/" target="_blank" rel="noopener">РСОШ</a>, приказ Минобрнауки № 521 от 31.08.2026. Даты этапов — сайты организаторов и <a href="https://olimpiada.ru/" target="_blank" rel="noopener">Олимпиада.ру</a>. Статусы рассчитываются по дате устройства. Уточняйте условия участия и льготы у организаторов и вузов.</p>
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=20261209"></script>
 </body>
 </html>

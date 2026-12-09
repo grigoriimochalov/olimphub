@@ -28,6 +28,9 @@ jobs:
       - name: Запуск парсера сайтов олимпиад
         run: python parser/parse.py
 
+      - name: Обновление дат этапов и регистрации
+        run: python parser/schedules.py
+
       - name: Коммит изменений
         run: |
           git config user.name "olimphub-bot"

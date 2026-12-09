@@ -41,6 +41,7 @@ LIST_URL = "https://rsr-olymp.ru/"
 CURATED_FIELDS = (
     "organizer", "website", "description", "registration",
     "stages", "benefits", "format", "grades", "gradesLabel",
+    "schedules", "scheduleNote", "registrationStatus", "registrationNote",
 )
 
 # Точные соответствия для записей, чьи названия в перечне отличаются
