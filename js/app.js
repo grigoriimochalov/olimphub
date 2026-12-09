@@ -525,7 +525,7 @@ mobileModal.addEventListener('change', () => {
 
 async function init() {
   try {
-    const response = await fetch('data/olympiads.json');
+    const response = await fetch('data/olympiads.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
     state.data = payload.olympiads;
