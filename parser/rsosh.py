@@ -87,7 +87,9 @@ def fetch_table() -> list[dict]:
         if not cells:
             continue
         if len(cells) >= 5 and cells[0].strip().isdigit():
-            current = {"name": cells[1].strip(), "profiles": []}
+            link = row.select_one("td:nth-of-type(2) a[href]")
+            website = link["href"].strip() if link else None
+            current = {"name": cells[1].strip(), "website": website, "profiles": []}
             olympiads.append(current)
             profile, subjects, level = cells[2], cells[3], cells[4]
         elif len(cells) == 3 and current is not None:
@@ -112,6 +114,8 @@ def merge_duplicates(olympiads: list[dict]) -> list[dict]:
     for item in olympiads:
         key = normalize_name(item["name"])
         if key in merged:
+            if not merged[key].get("website") and item.get("website"):
+                merged[key]["website"] = item["website"]
             existing_profiles = {
                 (p["profile"], p["level"]) for p in merged[key]["profiles"]
             }
@@ -159,9 +163,12 @@ def merge_curated(olympiads: list[dict], previous: list[dict]) -> list[dict]:
             olympiads.insert(0, old)
             continue
         target["id"] = old.get("id", target.get("id"))
+        official_website = target.get("website")
         for field in CURATED_FIELDS:
             if old.get(field):
                 target[field] = old[field]
+        if official_website:
+            target["website"] = official_website
     return olympiads
 
 
