@@ -186,9 +186,10 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .card {
   display: flex;
   min-width: 0;
+  height: 100%;
   flex-direction: column;
-  padding: 0;
-  overflow: hidden;
+  align-items: stretch;
+  padding: 20px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
@@ -213,111 +214,48 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   outline-offset: 3px;
 }
 
-.card__schedule {
-  display: flex;
-  min-height: 164px;
-  flex-direction: column;
-  margin: 12px 12px 0;
-  padding: 16px;
-  border-radius: 8px;
-  background: var(--raised);
-}
-
-.card__status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  flex: 0 0 6px;
-  border-radius: 50%;
-  background: var(--text-muted);
-}
-
-.card__schedule--active .status-dot,
-.card__schedule--upcoming .status-dot { background: var(--accent); }
-.card__schedule--active .card__status { color: var(--accent); }
-
-.card__count {
-  display: block;
-  margin-top: 12px;
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 32px;
-  font-variant-numeric: tabular-nums;
-}
-
-.card__count-label {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.card__stage {
-  display: -webkit-box;
-  margin: 12px 0 8px;
+.card__level {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 5px 12px;
   overflow: hidden;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 18px;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.card__track {
-  height: 2px;
-  margin-top: auto;
-  overflow: hidden;
-  background: rgba(31, 27, 22, .1);
-}
-
-.card__track span {
-  display: block;
-  width: var(--progress, 0%);
-  height: 100%;
-  background: var(--accent);
-}
-
-.card__body {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  padding: 16px 20px 20px;
-}
-
-.card__benefit {
-  margin: 0 0 8px;
-  color: var(--text-secondary);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .card__name {
-  margin: 0;
-  font-size: 17px;
+  display: -webkit-box;
+  margin: 14px 0 0;
+  overflow: hidden;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
-.card__organizer {
-  margin: 8px 0 0;
-  color: var(--text-muted);
-  font-size: 13px;
-  line-height: 20px;
+.card__subjects {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  margin-top: 14px;
 }
 
-.card__profiles {
-  margin: 12px 0 0;
+.card__subject {
+  max-width: 100%;
+  padding: 4px 10px;
   overflow: hidden;
+  border-radius: 999px;
+  background: var(--raised);
   color: var(--text-secondary);
   font-size: 12px;
   line-height: 16px;
@@ -325,32 +263,57 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   white-space: nowrap;
 }
 
-.card__registration {
+.card__subject--more { color: var(--text-muted); }
+
+.card__meta {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.card__meta-item { min-width: 0; }
+.card__meta-item:last-child { text-align: right; }
+
+.card__meta-label {
+  display: block;
+  margin-bottom: 2px;
   color: var(--text-muted);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 11px;
+  line-height: 14px;
 }
 
-.card__registration::before {
-  width: 6px;
-  height: 6px;
-  flex: 0 0 6px;
-  margin-top: 5px;
-  border-radius: 50%;
-  background: var(--text-muted);
-  content: "";
+.card__meta-value {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
 }
 
-.card__registration--open { color: var(--positive); }
-.card__registration--open::before { background: var(--positive); }
-.card__registration--soon { color: var(--accent); }
-.card__registration--soon::before { background: var(--accent); }
+.card__registration {
+  margin: 16px 0 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(22, 112, 71, .12);
+  color: var(--positive);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+}
+
+.card__registration--soon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.card__registration--closed,
+.card__registration--unknown,
+.card__registration--varies {
+  background: var(--raised);
+  color: var(--text-muted);
+}
 
 .empty {
   padding: 64px 20px 80px;
@@ -689,42 +652,19 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 16px;
+    gap: 16px;
     padding-bottom: 48px;
   }
 
-  .card {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .card__schedule {
-    min-height: 152px;
-    margin: 0;
-    padding: 12px;
-    border-radius: 12px;
-  }
-
-  .card__status { gap: 4px; font-size: 11px; }
-  .card__count { margin-top: 8px; font-size: 26px; line-height: 28px; }
-  .card__stage { margin: 8px 0; font-size: 12px; line-height: 16px; }
-  .card__body { padding: 12px 0 0; }
-  .card__benefit { margin-bottom: 8px; font-size: 11px; }
-
-  .card__name {
-    display: -webkit-box;
-    overflow: hidden;
-    font-size: 15px;
-    line-height: 20px;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-  }
-
-  .card__organizer { display: none; }
-  .card__profiles { margin-top: 8px; font-size: 11px; }
-  .card__registration { margin-top: 12px; padding-top: 8px; font-size: 11px; }
+  .card { padding: 14px; }
+  .card__level { padding: 4px 10px; font-size: 11px; }
+  .card__name { margin-top: 12px; font-size: 15px; line-height: 20px; -webkit-line-clamp: 4; }
+  .card__subjects { gap: 4px; margin-top: 10px; }
+  .card__subject { padding: 3px 8px; font-size: 11px; }
+  .card__meta { gap: 8px; margin-top: 14px; }
+  .card__meta-label { font-size: 10px; }
+  .card__meta-value { font-size: 12px; line-height: 16px; }
+  .card__registration { margin-top: 14px; padding: 8px 12px; font-size: 11px; line-height: 16px; }
 
   .modal {
     align-items: flex-end;
@@ -782,9 +722,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 
 @media (max-width: 360px) {
   .container { padding-inline: 12px; }
-  .grid { gap: 28px 12px; }
-  .card__schedule { min-height: 148px; padding: 12px; }
-  .card__count { font-size: 24px; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

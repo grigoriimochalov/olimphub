@@ -207,29 +207,59 @@ function matchesFilters(item) {
   return true;
 }
 
+function levelLabel(item) {
+  if (item.level === 'vsosh' || item.level === 0) return 'ВсОШ';
+  const levels = [...new Set(item.profiles.map((p) => p.level).filter(Boolean))].sort();
+  if (!levels.length && item.level) levels.push(item.level);
+  if (!levels.length) return 'Перечневая';
+  const first = levels[0];
+  const last = levels.at(-1);
+  return first === last
+    ? `${ROMAN[first]} уровень`
+    : `${ROMAN[first]}–${ROMAN[last]} уровня`;
+}
+
+function registrationText(registration) {
+  if (registration.kind === 'open' && registration.period?.end) {
+    return `Регистрация до ${formatDate(registration.period.end)}`;
+  }
+  if (registration.kind === 'soon' && registration.period) {
+    return `Регистрация откроется ${formatDate(registration.period.start)}`;
+  }
+  return registration.label;
+}
+
 function renderCard(item) {
-  const status = getStageStatus(item);
   const registration = getRegistrationStatus(item);
-  const profiles = item.profiles.map((p) => capitalize(p.profile));
-  const shownProfiles = profiles.slice(0, 2).join(' · ');
-  const rest = profiles.length - 2;
+  const level = levelLabel(item);
+  const subjects = [...new Set(item.profiles
+    .flatMap((p) => (p.subjects || p.profile).split(','))
+    .map((subject) => capitalize(subject.trim()))
+    .filter(Boolean))];
+  const shownSubjects = subjects.slice(0, 5);
+  const rest = subjects.length - shownSubjects.length;
+  const grades = item.gradesLabel || 'Уточняется';
 
   return `
-    <button type="button" class="card" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.name)}. ${escapeHtml(status.kicker)}. ${escapeHtml(registration.label)}">
-      <div class="card__schedule card__schedule--${status.kind}">
-        <div class="card__status"><span class="status-dot"></span>${escapeHtml(status.kicker)}</div>
-        <strong class="card__count">${escapeHtml(status.count)}</strong>
-        <p class="card__count-label">${escapeHtml(status.caption)}</p>
-        <p class="card__stage">${escapeHtml(status.title)}</p>
-        <div class="card__track" aria-hidden="true"><span style="--progress:${Math.round(status.progress * 100)}%"></span></div>
+    <button type="button" class="card" data-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.name)}. ${escapeHtml(level)}. ${escapeHtml(registration.label)}">
+      <span class="card__level">${escapeHtml(level)}</span>
+      <h2 class="card__name">${escapeHtml(item.name)}</h2>
+      ${shownSubjects.length ? `
+        <div class="card__subjects">
+          ${shownSubjects.map((subject) => `<span class="card__subject">${escapeHtml(subject)}</span>`).join('')}
+          ${rest > 0 ? `<span class="card__subject card__subject--more">ещё ${rest}</span>` : ''}
+        </div>` : ''}
+      <div class="card__meta">
+        <div class="card__meta-item">
+          <span class="card__meta-label">Класс</span>
+          <span class="card__meta-value">${escapeHtml(grades)}</span>
+        </div>
+        <div class="card__meta-item">
+          <span class="card__meta-label">Льгота</span>
+          <span class="card__meta-value">${escapeHtml(benefitLabel(item))}</span>
+        </div>
       </div>
-      <div class="card__body">
-        <p class="card__benefit">${escapeHtml(benefitLabel(item))}</p>
-        <h2 class="card__name">${escapeHtml(item.name)}</h2>
-        ${item.organizer ? `<p class="card__organizer">${escapeHtml(item.organizer)}</p>` : ''}
-        ${profiles.length ? `<p class="card__profiles">${escapeHtml(shownProfiles)}${rest > 0 ? ` · ещё ${rest}` : ''}</p>` : ''}
-        <p class="card__registration card__registration--${registration.kind}">${escapeHtml(registration.label)}</p>
-      </div>
+      <p class="card__registration card__registration--${registration.kind}">${escapeHtml(registrationText(registration))}</p>
     </button>`;
 }
 
