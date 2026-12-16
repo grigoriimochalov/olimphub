@@ -1,8 +1,8 @@
 :root {
   font: 100%/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --bg: #f7f4ee;
-  --surface: #fdfbf7;
-  --raised: #efebe4;
+  --bg: #ffffff;
+  --surface: #f5f5f4;
+  --raised: #ebeae8;
   --text: #1f1b16;
   --text-secondary: #5e554a;
   --text-muted: #7b7266;
@@ -50,7 +50,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   top: 0;
   z-index: 10;
   padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(247, 244, 238, .86);
+  background: rgba(255, 255, 255, .86);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
@@ -113,7 +113,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   height: 48px;
   min-width: 0;
   padding: 0 16px 0 44px;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 10px;
   outline: none;
   background: var(--surface);
@@ -126,7 +126,6 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 
 .controls__search input:focus,
 .controls__filters select:focus {
-  border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
@@ -143,7 +142,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   height: 48px;
   min-width: 0;
   padding: 0 36px 0 12px;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 10px;
   outline: none;
   appearance: none;
@@ -190,14 +189,12 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   flex-direction: column;
   align-items: stretch;
   padding: 20px;
-  border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(31, 27, 22, .04);
   color: var(--text);
   text-align: left;
   cursor: pointer;
-  transition: border-color 160ms, box-shadow 160ms, transform 120ms var(--ease);
+  transition: box-shadow 160ms, transform 120ms var(--ease);
 }
 
 .card:active {
@@ -350,7 +347,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   flex-direction: column;
   overflow: hidden;
   border-radius: 18px;
-  background: var(--surface);
+  background: #ffffff;
   box-shadow: 0 24px 64px rgba(20, 18, 15, .24);
   will-change: transform, opacity;
 }
@@ -619,10 +616,9 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    border-color: rgba(31, 27, 22, .18);
     box-shadow: 0 8px 24px rgba(31, 27, 22, .07);
   }
-  .modal__close:hover { background: #e5dfd6; }
+  .modal__close:hover { background: #dedcd9; }
   .modal__link:hover { background: #0059aa; }
   .btn-reset:hover { background: rgba(0, 103, 197, .15); }
 }
@@ -738,5 +734,4 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 
 @media (prefers-contrast: more) {
   :root { --border: rgba(31, 27, 22, .35); }
-  .card, .controls__search input, .controls__filters select { border-width: 2px; }
 }
