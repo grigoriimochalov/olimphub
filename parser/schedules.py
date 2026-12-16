@@ -234,10 +234,6 @@ OFFICIAL_SCHEDULES = {
 }
 
 NOTES = {
-    "vsosh": {
-        "scheduleNote": "Даты этапов зависят от региона и предмета",
-        "registrationStatus": "school",
-    },
     "mosh": {
         "scheduleNote": "Даты зависят от профиля",
         "registrationStatus": "varies",

@@ -147,13 +147,13 @@ def find_match(key: str, by_key: dict, alias: str | None) -> dict | None:
 
 def merge_curated(olympiads: list[dict], previous: list[dict]) -> list[dict]:
     """Переносит вручную заполненные поля из предыдущей версии данных
-    и сохраняет записи, которых нет в перечне (например, ВсОШ)."""
+    и сохраняет записи, которых нет в перечне."""
     by_key = {normalize_name(o["name"]): o for o in olympiads}
     for old in previous:
         key = normalize_name(old["name"])
         target = find_match(key, by_key, ALIASES.get(old.get("id")))
         if target is None:
-            # Олимпиады нет в перечне (ВсОШ) — сохраняем как есть,
+            # Записи нет в перечне — сохраняем как есть,
             # превращая предметы в профили без уровня.
             old["profiles"] = [
                 {"profile": s, "subjects": "", "level": None}

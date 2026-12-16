@@ -87,7 +87,6 @@ function formatDates(event) {
 }
 
 function benefitLabel(item) {
-  if (item.level === 'vsosh' || item.level === 0) return 'Особые льготы ВсОШ';
   const levels = [...new Set(item.profiles.map((p) => p.level).filter(Boolean))].sort();
   if (!levels.length && item.level) levels.push(item.level);
   if (!levels.length) return 'Уровень льготы уточняется';
@@ -234,7 +233,6 @@ function matchesFilters(item) {
 }
 
 function levelLabel(item) {
-  if (item.level === 'vsosh' || item.level === 0) return 'ВсОШ';
   const levels = [...new Set(item.profiles.map((p) => p.level).filter(Boolean))].sort();
   if (!levels.length && item.level) levels.push(item.level);
   if (!levels.length) return 'Перечневая';
