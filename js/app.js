@@ -1,6 +1,13 @@
 'use strict';
 
-const state = { data: [], query: '', profile: '', level: '' };
+const state = {
+  data: [],
+  query: '',
+  levels: new Set(),
+  grades: new Set(),
+  subject: '',
+  registration: new Set(),
+};
 
 const els = {
   cards: document.getElementById('cards'),
@@ -8,9 +15,17 @@ const els = {
   count: document.getElementById('results-count'),
   updated: document.getElementById('data-updated'),
   search: document.getElementById('search'),
-  profile: document.getElementById('filter-profile'),
-  level: document.getElementById('filter-level'),
-  reset: document.getElementById('reset'),
+  openFilters: document.getElementById('open-filters'),
+  filtersBadge: document.getElementById('filters-badge'),
+  filtersModal: document.getElementById('filters-modal'),
+  filtersPanel: document.querySelector('#filters-modal .modal__panel'),
+  filtersBackdrop: document.querySelector('#filters-modal .modal__backdrop'),
+  filterLevels: document.getElementById('filter-levels'),
+  filterGrades: document.getElementById('filter-grades'),
+  filterRegistration: document.getElementById('filter-registration'),
+  subject: document.getElementById('filter-subject'),
+  filtersReset: document.getElementById('filters-reset'),
+  filtersApply: document.getElementById('filters-apply'),
   emptyReset: document.getElementById('empty-reset'),
   modal: document.getElementById('modal'),
   modalPanel: document.querySelector('.modal__panel'),
@@ -197,8 +212,19 @@ function getRegistrationStatus(item) {
 }
 
 function matchesFilters(item) {
-  if (state.level && !item.profiles.some((p) => String(p.level) === state.level)) return false;
-  if (state.profile && !item.profiles.some((p) => p.profile.trim().toLowerCase() === state.profile)) return false;
+  if (state.levels.size) {
+    const matchesLevel = item.profiles.some((p) => state.levels.has(p.level))
+      || (typeof item.level === 'number' && state.levels.has(item.level));
+    if (!matchesLevel) return false;
+  }
+  if (state.grades.size && !(item.grades || []).some((grade) => state.grades.has(grade))) return false;
+  if (state.subject && !item.profiles.some((p) => p.profile.trim().toLowerCase() === state.subject)) return false;
+  if (state.registration.size) {
+    const kind = getRegistrationStatus(item).kind;
+    const isOpen = kind === 'open';
+    const isClosed = kind === 'soon' || kind === 'closed';
+    if (!((isOpen && state.registration.has('open')) || (isClosed && state.registration.has('closed')))) return false;
+  }
   if (state.query) {
     const haystack = [item.name, item.organizer || '', ...item.profiles.map((p) => p.profile)]
       .join(' ').toLowerCase();
@@ -263,22 +289,29 @@ function renderCard(item) {
     </button>`;
 }
 
+function activeFilterCount() {
+  return state.levels.size + state.grades.size + state.registration.size + (state.subject ? 1 : 0);
+}
+
 function render() {
   const filtered = state.data.filter(matchesFilters);
   els.cards.innerHTML = filtered.map(renderCard).join('');
   els.empty.hidden = filtered.length > 0;
   els.count.textContent = `${filtered.length} ${plural(filtered.length, ['олимпиада', 'олимпиады', 'олимпиад'])} из ${state.data.length}`;
-  els.reset.hidden = !(state.query || state.profile || state.level);
+  const active = activeFilterCount();
+  els.filtersBadge.hidden = active === 0;
+  els.filtersBadge.textContent = active;
+  els.filtersApply.textContent = `Показать ${filtered.length} ${plural(filtered.length, ['олимпиаду', 'олимпиады', 'олимпиад'])}`;
 }
 
-function fillProfileFilter() {
-  const profiles = [...new Set(state.data.flatMap((o) => o.profiles.map((p) => p.profile.trim().toLowerCase())))]
+function fillSubjectFilter() {
+  const subjects = [...new Set(state.data.flatMap((o) => o.profiles.map((p) => p.profile.trim().toLowerCase())))]
     .sort((a, b) => a.localeCompare(b, 'ru'));
-  for (const profile of profiles) {
+  for (const subject of subjects) {
     const option = document.createElement('option');
-    option.value = profile;
-    option.textContent = capitalize(profile);
-    els.profile.append(option);
+    option.value = subject;
+    option.textContent = capitalize(subject);
+    els.subject.append(option);
   }
 }
 
@@ -500,8 +533,12 @@ function closeModal() {
 }
 
 function trapFocus(event) {
-  if (event.key !== 'Tab' || els.modal.hidden) return;
-  const focusable = [...els.modalPanel.querySelectorAll('button, a[href], summary, input, select, [tabindex]:not([tabindex="-1"])')]
+  if (event.key !== 'Tab') return;
+  const panel = !els.modal.hidden ? els.modalPanel
+    : !els.filtersModal.hidden ? els.filtersPanel
+      : null;
+  if (!panel) return;
+  const focusable = [...panel.querySelectorAll('button, a[href], summary, input, select, [tabindex]:not([tabindex="-1"])')]
     .filter((element) => element.getClientRects().length > 0);
   if (!focusable.length) return;
   const first = focusable[0];
@@ -519,24 +556,118 @@ els.search.addEventListener('input', (event) => {
   state.query = event.target.value.trim().toLowerCase();
   render();
 });
-els.profile.addEventListener('change', (event) => {
-  state.profile = event.target.value;
+
+function toggleChip(chip, set) {
+  const value = chip.dataset.numeric !== undefined ? Number(chip.dataset.value) : chip.dataset.value;
+  const active = !set.has(value);
+  if (active) set.add(value);
+  else set.delete(value);
+  chip.classList.toggle('chip--active', active);
+  chip.setAttribute('aria-pressed', String(active));
   render();
+}
+
+els.filterLevels.addEventListener('click', (event) => {
+  const chip = event.target.closest('.chip');
+  if (chip) toggleChip(chip, state.levels);
 });
-els.level.addEventListener('change', (event) => {
-  state.level = event.target.value;
+els.filterGrades.addEventListener('click', (event) => {
+  const chip = event.target.closest('.chip');
+  if (chip) toggleChip(chip, state.grades);
+});
+els.filterRegistration.addEventListener('click', (event) => {
+  const chip = event.target.closest('.chip');
+  if (chip) toggleChip(chip, state.registration);
+});
+els.subject.addEventListener('change', (event) => {
+  state.subject = event.target.value;
   render();
 });
 
 function resetFilters() {
-  state.query = state.profile = state.level = '';
+  state.query = '';
+  state.subject = '';
+  state.levels.clear();
+  state.grades.clear();
+  state.registration.clear();
   els.search.value = '';
-  els.profile.value = '';
-  els.level.value = '';
+  els.subject.value = '';
+  for (const chip of document.querySelectorAll('.chip--active')) {
+    chip.classList.remove('chip--active');
+    chip.setAttribute('aria-pressed', 'false');
+  }
   render();
 }
 
-els.reset.addEventListener('click', resetFilters);
+let filtersSpring = null;
+let filtersOrigin = null;
+let filtersLastFocused = null;
+
+function applyFiltersProgress(progress) {
+  const p = Math.max(0, Math.min(1, progress));
+  els.filtersBackdrop.style.opacity = p;
+  if (mobileModal.matches) {
+    els.filtersPanel.style.opacity = reducedMotion ? p : 1;
+    els.filtersPanel.style.transform = reducedMotion ? 'none' : `translate3d(0, ${(1 - p) * 100}%, 0)`;
+    els.filtersPanel.style.transformOrigin = '';
+  } else {
+    els.filtersPanel.style.opacity = Math.min(1, Math.max(0, (p - .2) / .8));
+    els.filtersPanel.style.transform = `scale(${.94 + .06 * p})`;
+    if (filtersOrigin) els.filtersPanel.style.transformOrigin = `${filtersOrigin.x}px ${filtersOrigin.y}px`;
+  }
+}
+
+function animateFilters(from, to, done) {
+  filtersSpring?.cancel();
+  if (reducedMotion) {
+    applyFiltersProgress(to);
+    done?.();
+    return;
+  }
+  filtersSpring = springTo({
+    from,
+    to,
+    velocity: filtersSpring?.velocity ?? 0,
+    onUpdate: applyFiltersProgress,
+    onRest: done,
+  });
+}
+
+function openFilters() {
+  if (!els.modal.hidden) return;
+  filtersLastFocused = document.activeElement;
+  els.filtersModal.hidden = false;
+  document.body.classList.add('modal-open');
+
+  const buttonRect = els.openFilters.getBoundingClientRect();
+  const panelRect = els.filtersPanel.getBoundingClientRect();
+  filtersOrigin = {
+    x: buttonRect.left + buttonRect.width / 2 - panelRect.left,
+    y: buttonRect.top + buttonRect.height / 2 - panelRect.top,
+  };
+  applyFiltersProgress(0);
+
+  animateFilters(filtersSpring ? filtersSpring.value : 0, 1, () => {
+    els.filtersModal.querySelector('.modal__close').focus();
+  });
+}
+
+function closeFilters() {
+  if (els.filtersModal.hidden) return;
+  animateFilters(filtersSpring ? filtersSpring.value : 1, 0, () => {
+    els.filtersModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    filtersLastFocused?.focus();
+  });
+}
+
+els.openFilters.addEventListener('click', openFilters);
+els.filtersApply.addEventListener('click', closeFilters);
+els.filtersReset.addEventListener('click', resetFilters);
+els.filtersModal.addEventListener('click', (event) => {
+  if (event.target.closest('[data-close-filters]')) closeFilters();
+});
+
 els.emptyReset.addEventListener('click', resetFilters);
 els.cards.addEventListener('click', (event) => {
   const card = event.target.closest('.card');
@@ -546,11 +677,15 @@ els.modal.addEventListener('click', (event) => {
   if (event.target.closest('[data-close]')) closeModal();
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !els.modal.hidden) closeModal();
+  if (event.key === 'Escape') {
+    if (!els.filtersModal.hidden) closeFilters();
+    else if (!els.modal.hidden) closeModal();
+  }
   trapFocus(event);
 });
 mobileModal.addEventListener('change', () => {
   if (!els.modal.hidden) applyModalProgress(1);
+  if (!els.filtersModal.hidden) applyFiltersProgress(1);
 });
 
 async function init() {
@@ -560,10 +695,10 @@ async function init() {
     const payload = await response.json();
     state.data = payload.olympiads;
     if (payload.updated) {
-      els.updated.textContent = `Обновлено ${new Date(payload.updated).toLocaleDateString('ru-RU')}`;
+      els.updated.textContent = `· Обновлено ${new Date(payload.updated).toLocaleDateString('ru-RU')}`;
       els.updated.hidden = false;
     }
-    fillProfileFilter();
+    fillSubjectFilter();
     render();
   } catch (error) {
     els.count.textContent = 'Не удалось загрузить данные. Попробуйте обновить страницу';

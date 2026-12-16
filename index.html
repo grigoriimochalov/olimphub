@@ -7,43 +7,33 @@
   <meta name="color-scheme" content="light">
   <title>ОлимпХаб — перечневые олимпиады школьников 2026/27</title>
   <meta name="description" content="Все олимпиады из официального перечня РСОШ 2026/27: уровни льгот, сроки этапов и регистрации. Данные обновляются автоматически.">
-  <link rel="stylesheet" href="css/style.css?v=20261216-2">
+  <link rel="stylesheet" href="css/style.css?v=20261216-3">
 </head>
 <body>
   <header class="header">
-    <div class="container header__inner">
-      <div class="logo">
-        <strong>ОлимпХаб</strong>
-        <span>Перечень РСОШ 2026/27</span>
+    <div class="container">
+      <div class="bar">
+        <div class="bar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="search" id="search" placeholder="Поиск олимпиад" autocomplete="off" enterkeyhint="search" aria-label="Поиск олимпиад">
+        </div>
+        <p class="bar__title">ОлимпХаб</p>
+        <button type="button" class="bar__filters" id="open-filters" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 6h16M7 12h10M10 18h4"></path>
+          </svg>
+          Фильтры
+          <span class="bar__badge" id="filters-badge" hidden></span>
+        </button>
       </div>
-      <p class="header__updated" id="data-updated" hidden></p>
     </div>
   </header>
 
   <main class="container">
-    <section class="controls" aria-label="Поиск и фильтры">
-      <div class="controls__search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-        <input type="search" id="search" placeholder="Название, организатор или профиль" autocomplete="off" enterkeyhint="search" aria-label="Поиск олимпиад">
-      </div>
-      <div class="controls__filters">
-        <select id="filter-profile" aria-label="Профиль">
-          <option value="">Все профили</option>
-        </select>
-        <select id="filter-level" aria-label="Уровень льготы">
-          <option value="">Любая льгота</option>
-          <option value="1">I уровень льготы</option>
-          <option value="2">II уровень льготы</option>
-          <option value="3">III уровень льготы</option>
-        </select>
-        <button type="button" id="reset" class="btn-reset" hidden>Сбросить</button>
-      </div>
-    </section>
-
-    <p class="results-count" id="results-count" aria-live="polite"></p>
+    <p class="results-count"><span id="results-count" aria-live="polite"></span> <span id="data-updated" hidden></span></p>
 
     <section class="grid" id="cards" aria-label="Список олимпиад"></section>
 
@@ -66,12 +56,72 @@
     </article>
   </div>
 
+  <div class="modal" id="filters-modal" hidden>
+    <div class="modal__backdrop" data-close-filters></div>
+    <article class="modal__panel modal__panel--filters" role="dialog" aria-modal="true" aria-labelledby="filters-title">
+      <div class="modal__grabber" aria-hidden="true"></div>
+      <button type="button" class="modal__close" data-close-filters aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+      <div class="modal__content">
+        <div class="modal__header">
+          <h2 id="filters-title">Фильтры</h2>
+        </div>
+
+        <section class="modal__section">
+          <h3>Уровень льготы</h3>
+          <div class="chips" id="filter-levels">
+            <button type="button" class="chip" data-value="1" data-numeric aria-pressed="false">I уровень</button>
+            <button type="button" class="chip" data-value="2" data-numeric aria-pressed="false">II уровень</button>
+            <button type="button" class="chip" data-value="3" data-numeric aria-pressed="false">III уровень</button>
+          </div>
+        </section>
+
+        <section class="modal__section">
+          <h3>Класс</h3>
+          <div class="chips" id="filter-grades">
+            <button type="button" class="chip" data-value="4" data-numeric aria-pressed="false">4</button>
+            <button type="button" class="chip" data-value="5" data-numeric aria-pressed="false">5</button>
+            <button type="button" class="chip" data-value="6" data-numeric aria-pressed="false">6</button>
+            <button type="button" class="chip" data-value="7" data-numeric aria-pressed="false">7</button>
+            <button type="button" class="chip" data-value="8" data-numeric aria-pressed="false">8</button>
+            <button type="button" class="chip" data-value="9" data-numeric aria-pressed="false">9</button>
+            <button type="button" class="chip" data-value="10" data-numeric aria-pressed="false">10</button>
+            <button type="button" class="chip" data-value="11" data-numeric aria-pressed="false">11</button>
+          </div>
+        </section>
+
+        <section class="modal__section">
+          <h3>Предмет</h3>
+          <select id="filter-subject" class="filters__select" aria-label="Предмет">
+            <option value="">Все предметы</option>
+          </select>
+        </section>
+
+        <section class="modal__section">
+          <h3>Регистрация</h3>
+          <div class="chips" id="filter-registration">
+            <button type="button" class="chip" data-value="open" aria-pressed="false">Открыта</button>
+            <button type="button" class="chip" data-value="closed" aria-pressed="false">Закрыта</button>
+          </div>
+        </section>
+
+        <footer class="filters__footer">
+          <button type="button" class="btn-reset" id="filters-reset">Сбросить</button>
+          <button type="button" class="filters__apply" id="filters-apply">Показать</button>
+        </footer>
+      </div>
+    </article>
+  </div>
+
   <footer class="footer">
     <div class="container">
       <p>Перечень: <a href="https://rsr-olymp.ru/" target="_blank" rel="noopener">РСОШ</a>, приказ Минобрнауки № 521 от 31.08.2026. Даты этапов — сайты организаторов и <a href="https://olimpiada.ru/" target="_blank" rel="noopener">Олимпиада.ру</a>. Статусы рассчитываются по дате устройства. Уточняйте условия участия и льготы у организаторов и вузов.</p>
     </div>
   </footer>
 
-  <script src="js/app.js?v=20261216"></script>
+  <script src="js/app.js?v=20261216-3"></script>
 </body>
 </html>
